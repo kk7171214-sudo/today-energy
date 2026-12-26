@@ -195,9 +195,9 @@ h1,h2,h3,p,ul,ol{ margin:0; }
 .pb-edit{ color:var(--cheong); font-weight:700; flex:none; }
 .tabs{ display:flex; gap:4px; margin-top:12px; border-bottom:1px solid var(--line); }
 .tab{
-  flex:1; min-height:48px; padding:0 2px; border:0; background:transparent; font-size:15px; font-weight:700;
+  flex:1; min-width:0; min-height:48px; padding:0 1px; border:0; background:transparent; font-size:clamp(11px, 3.35vw, 15px); font-weight:700;
   color:var(--ink-mute); cursor:pointer; border-bottom:3px solid transparent; margin-bottom:-1px;
-  border-radius:10px 10px 0 0; white-space:nowrap;
+  border-radius:10px 10px 0 0; white-space:nowrap; letter-spacing:-.02em;
 }
 .tab.on{ color:var(--ink); border-bottom-color:var(--gold-line); }
 .tab:active{ background:var(--sheet-2); }
@@ -675,6 +675,54 @@ body.sheet-lock .toast{ bottom:auto; top:calc(14px + env(safe-area-inset-top)); 
   .np-bottom{ gap:10px; }
 }
 
+
+/* ---------- 사주 길일 추천번호 · 카톡 공유 ---------- */
+.kakao-btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:8px;
+  width:100%; min-height:48px; padding:0 14px; border-radius:14px;
+  border:1.5px solid #E3C400; background:#FEE500; color:#191600;
+  font-size:15.5px; font-weight:800; cursor:pointer; text-decoration:none; line-height:1.3;
+  transition: transform .08s ease, filter .15s ease;
+}
+.kakao-btn:active{ transform:translateY(1px); filter:brightness(.96); }
+.kakao-btn svg{ flex:none; }
+.top-app-share{ margin-top:12px; }
+.lucky-gilil{ display:flex; align-items:center; gap:12px; margin-top:14px; padding:13px 14px; border-radius:14px; background:var(--cheong-soft); }
+.lucky-gilil > div{ min-width:0; }
+.lg-tag{ display:inline-block; padding:2px 9px 3px; border-radius:99px; background:var(--seal); color:#fff; font-size:11.5px; font-weight:700; line-height:1.4; }
+.lg-date{ display:block; margin-top:5px; font-family:Hahmlet, "Noto Serif KR", "Noto Serif CJK KR", serif; font-size:19px; font-weight:700; line-height:1.35; }
+.lg-sub{ display:block; margin-top:2px; font-size:13px; font-weight:700; color:var(--cheong); line-height:1.45; }
+.lucky-formula{ margin-top:10px; padding:10px 12px; border-radius:12px; background:var(--sheet-2); font-size:13px; color:var(--ink-soft); line-height:1.6; }
+.lucky-formula b{ color:var(--ink); }
+.dome-wrap{ margin-top:14px; display:flex; flex-direction:column; align-items:center; }
+.dome-box{
+  position:relative; width:240px; height:240px; border-radius:50%; overflow:hidden;
+  background:radial-gradient(circle at 34% 28%, var(--sheet), var(--sheet-2) 74%);
+  border:3px solid var(--gold-line);
+  box-shadow:inset 0 7px 18px rgba(60,48,20,.10), inset 0 -10px 20px rgba(60,48,20,.09);
+}
+.dome-box canvas{ display:block; width:100%; height:100%; }
+.dome-base{ width:150px; height:14px; border-radius:0 0 14px 14px; background:var(--gold-line); margin-top:-1px; }
+.chute-label{ margin-top:8px; min-height:20px; font-size:13px; font-weight:700; color:var(--cheong); text-align:center; line-height:1.45; }
+.lucky-stage{ margin-top:12px; padding:12px 8px; border-radius:14px; background:var(--sheet-2); display:flex; align-items:center; justify-content:space-between; gap:4px; }
+.lucky-stage .ball{ width:clamp(36px, 10.4vw, 46px); height:clamp(36px, 10.4vw, 46px); font-size:clamp(15px, 4.4vw, 19px); }
+.lucky-stage .ball.empty{ background:var(--sheet); color:var(--ink-mute); box-shadow:inset 0 0 0 1.5px var(--line); }
+@keyframes luckyDrop{ 0%{ transform:translateY(-22px) scale(.55); opacity:.15; } 100%{ transform:translateY(0) scale(1); opacity:1; } }
+.lucky-stage .ball.drop{ animation:luckyDrop .32s cubic-bezier(.22,1.28,.36,1); }
+.lucky-draw-card .btn.big{ margin-top:14px; }
+.lucky-draw-card .btn-row{ margin-top:8px; }
+.lucky-summary{
+  margin-top:12px; padding:11px 13px; border-radius:12px; border:1px solid var(--line); background:var(--sheet-2);
+  font-size:14px; line-height:1.62; color:var(--ink); white-space:pre-wrap; overflow-wrap:anywhere;
+  user-select:all; -webkit-user-select:all; -webkit-touch-callout:default;
+}
+.lucky-summary:empty{ display:none; }
+.lucky-kakao{ margin-top:12px; }
+.lucky-url{ margin-top:8px; font-size:12.5px; color:var(--ink-mute); text-align:center; overflow-wrap:anywhere; line-height:1.5; }
+.applink-alt{ margin-top:8px; font-size:12.5px; color:var(--ink-mute); line-height:1.55; }
+.applink-alt a{ color:var(--cheong); font-weight:700; text-decoration:none; border-bottom:1px solid var(--line); }
+.seg-btn{ padding:0 6px; font-size:clamp(13px, 3.6vw, 15px); }
+
 @media (prefers-reduced-motion: reduce){
   *{ animation:none !important; transition:none !important; }
 }
@@ -706,12 +754,13 @@ body.sheet-lock .toast{ bottom:auto; top:calc(14px + env(safe-area-inset-top)); 
     <div class="pv-brand">
       <div class="pv-seal" aria-hidden="true">運</div>
       <h1 class="pv-title" id="pvTitle">오늘의 기운</h1>
-      <p class="pv-lead" id="pvLead">생년월일과 태어난 시간을 넣으면 오늘의 운세, 사주팔자·토정비결, 월별운세, 이번 주 길일, 로또 번호까지 한 장에 담아 드려요.</p>
+      <p class="pv-lead" id="pvLead">생년월일과 태어난 시간을 넣으면 오늘의 운세, 사주팔자·토정비결, 월별운세, 이번 주 길일, 사주 길일 추천번호·로또 번호까지 한 장에 담아 드려요.</p>
       <div class="pv-points" id="pvPoints" role="group" aria-label="보고 싶은 운세 고르기">
         <button type="button" class="pv-chip" data-act="pvChip" data-target="fortune" aria-pressed="false">오늘의 운세</button>
         <button type="button" class="pv-chip" data-act="pvChip" data-target="fortuneColor" aria-pressed="false">행운의 색·장착템</button>
         <button type="button" class="pv-chip" data-act="pvChip" data-target="fortuneNums" aria-pressed="false">행운 번호</button>
         <button type="button" class="pv-chip" data-act="pvChip" data-target="fortuneWeek" aria-pressed="false">이번 주 길일</button>
+        <button type="button" class="pv-chip" data-act="pvChip" data-target="lucky" aria-pressed="false">사주 길일 추천번호</button>
         <button type="button" class="pv-chip" data-act="pvChip" data-target="lotto" aria-pressed="false">로또 1~10게임</button>
         <button type="button" class="pv-chip" data-act="pvChip" data-target="sajuPillars" aria-pressed="false">사주팔자</button>
         <button type="button" class="pv-chip" data-act="pvChip" data-target="ohangGraph" aria-pressed="false">오행 분포 그래프</button>
@@ -790,12 +839,14 @@ body.sheet-lock .toast{ bottom:auto; top:calc(14px + env(safe-area-inset-top)); 
       <nav class="tabs" role="tablist" aria-label="화면 고르기">
         <button type="button" class="tab" id="tabBtnFortune" role="tab" data-act="tabFortune" aria-selected="true">오늘의 기운</button>
         <button type="button" class="tab" id="tabBtnSaju" role="tab" data-act="tabSaju" aria-selected="false">사주·토정비결</button>
+        <button type="button" class="tab" id="tabBtnLucky" role="tab" data-act="tabLucky" aria-selected="false">사주 길일</button>
         <button type="button" class="tab" id="tabBtnLotto" role="tab" data-act="tabLotto" aria-selected="false">로또 번호</button>
       </nav>
     </header>
     <main>
       <section id="tabFortune" class="tab-panel" role="tabpanel" aria-label="오늘의 기운"></section>
       <section id="tabSaju" class="tab-panel" role="tabpanel" aria-label="사주·토정비결" hidden></section>
+      <section id="tabLucky" class="tab-panel" role="tabpanel" aria-label="사주 길일 추천번호" hidden></section>
       <section id="tabLotto" class="tab-panel" role="tabpanel" aria-label="로또 번호" hidden></section>
     </main>
   </div>
@@ -821,7 +872,7 @@ body.sheet-lock .toast{ bottom:auto; top:calc(14px + env(safe-area-inset-top)); 
       <div class="share-actions">
         <button type="button" class="share-item primary" data-act="shareAppLink">
           <span class="si-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3 10 14"/><path d="M21 3l-7 18-4-7-7-4z"/></svg></span>
-          <span><b>링크 공유하기 (카톡·문자)</b><small>휴대폰 공유 창이 열려요. 안 되면 링크를 바로 복사해 드려요.</small></span>
+          <span><b>카톡으로 앱 공유하기 (카톡·문자)</b><small>휴대폰 공유 창이 열려요. 안 되면 문구를 보여 드려요.</small></span>
         </button>
         <button type="button" class="share-item" data-act="copyAppLink">
           <span class="si-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="11" height="12" rx="2"/><path d="M5 16V6a2 2 0 0 1 2-2h9"/></svg></span>
@@ -902,6 +953,7 @@ body.sheet-lock .toast{ bottom:auto; top:calc(14px + env(safe-area-inset-top)); 
     <textarea id="textSheetBox" class="text-sheet-box" readonly rows="10" spellcheck="false" aria-label="복사할 문구"></textarea>
     <div class="btn-row">
       <button type="button" class="btn primary" data-act="copySheetText">복사하기</button>
+      <a class="btn line" id="textSheetDownload" download="오늘의기운-공유문구.txt" href="#">txt 저장</a>
       <button type="button" class="btn line" data-act="closeText">닫기</button>
     </div>
   </div>
@@ -1451,6 +1503,11 @@ var state = {
   excluded: new Set(),
   generated: null,
   animGeneral: false,
+  luckyMode: 'gilil',
+  luckyGames: [],
+  luckyStage: null,
+  luckyDropIdx: -1,
+  luckySpinning: false,
   weeklyGames: clampInt(storageGet(LS.weeklyGames), 1, 10, 5),
   weeklyAnim: false,
   sajuYear: 2026,
@@ -1462,6 +1519,7 @@ var CHIP_TARGETS = {
   fortuneColor: { tab: 'fortune', anchor: 'fortuneColor', label: '행운의 색·장착템' },
   fortuneNums:  { tab: 'fortune', anchor: 'fortuneNums',  label: '행운 번호' },
   fortuneWeek:  { tab: 'fortune', anchor: 'fortuneWeek',  label: '이번 주 길일' },
+  lucky:        { tab: 'lucky',   anchor: 'luckyGilil',   label: '사주 길일 추천번호' },
   lotto:        { tab: 'lotto',   anchor: null,           label: '로또 번호' },
   sajuPillars:  { tab: 'saju',    anchor: 'sajuPillars',  label: '사주팔자' },
   ohangGraph:   { tab: 'saju',    anchor: 'ohangGraph',   label: '오행 분포 그래프' },
@@ -1492,10 +1550,11 @@ var memStack = [];
 function rootSnap(){
   return { df: 1, d: 0, tab: 'fortune', edit: false, share: false, text: false };
 }
+function normTab(t){ return (t === 'saju' || t === 'lotto' || t === 'lucky') ? t : 'fortune'; }
 function buildSnap(depth){
   var s = {
     df: 1, d: depth,
-    tab: (state.tab === 'saju' || state.tab === 'lotto') ? state.tab : 'fortune',
+    tab: normTab(state.tab),
     edit: !!state.editing,
     share: !!shareOpenFlag,
     text: !!textOpenFlag
@@ -1552,7 +1611,7 @@ function onPopState(e){
   applySnap(st);
 }
 function applySnap(st){
-  state.tab = (st.tab === 'saju' || st.tab === 'lotto') ? st.tab : 'fortune';
+  state.tab = normTab(st.tab);
   state.editing = !!st.edit;
   if (st.text) openTextRaw(st.tt || '복사할 문구', st.tb || '', st.tm || '복사했어요! 카톡에 붙여넣기 하세요.');
   else closeTextRaw();
@@ -2028,8 +2087,10 @@ function renderTabs(){
   var t = state.tab;
   $('#tabFortune').hidden = t !== 'fortune';
   $('#tabSaju').hidden = t !== 'saju';
+  $('#tabLucky').hidden = t !== 'lucky';
   $('#tabLotto').hidden = t !== 'lotto';
-  [['tabBtnFortune', 'fortune'], ['tabBtnSaju', 'saju'], ['tabBtnLotto', 'lotto']].forEach(function(p){
+  if (t !== 'lucky') luckyDomeStop();
+  [['tabBtnFortune', 'fortune'], ['tabBtnSaju', 'saju'], ['tabBtnLucky', 'lucky'], ['tabBtnLotto', 'lotto']].forEach(function(p){
     var b = $('#' + p[0]); if (!b) return;
     var on = t === p[1];
     b.classList.toggle('on', on); b.setAttribute('aria-selected', on ? 'true' : 'false');
@@ -2064,8 +2125,8 @@ function fillProfileForm(exists){
   $('#fTime').value = (exists && state.time !== '') ? String(state.time) : '';
   $('#pvTitle').textContent = exists ? '내 정보 수정' : '오늘의 기운';
   $('#pvLead').textContent = exists
-    ? '생년월일을 바꾸면 오늘의 운세와 이번 주 길일, 사주팔자·월별운세가 새로 계산돼요. 바꾼 내용은 저장을 눌러야 반영됩니다.'
-    : '생년월일과 태어난 시간을 넣으면 오늘의 운세, 사주팔자·토정비결, 월별운세, 이번 주 길일, 로또 번호까지 한 장에 담아 드려요.';
+    ? '생년월일을 바꾸면 오늘의 운세와 이번 주 길일·사주 길일 추천번호, 사주팔자·월별운세가 새로 계산돼요. 바꾼 내용은 저장을 눌러야 반영됩니다.'
+    : '생년월일과 태어난 시간을 넣으면 오늘의 운세, 사주팔자·토정비결, 월별운세, 이번 주 길일, 사주 길일 추천번호·로또 번호까지 한 장에 담아 드려요.';
   $('#pvPoints').hidden = false;
   updatePvChipUi(exists);
   $('#editRow').hidden = !exists;
@@ -2086,6 +2147,7 @@ function renderApp(){
   renderTabs();
   renderFortuneView(chart);
   renderSajuView(chart);
+  renderLuckyView(chart);
   renderLottoView(chart);
   if (shareOpenFlag) refreshShareSheet();
 }
@@ -2153,6 +2215,7 @@ function renderFortuneView(chart){
   var offsetNote = state.offset !== 0 ? '<button type="button" class="dn-today" data-act="today">오늘로 돌아가기</button>' : '';
 
   var html = '' +
+    '<button type="button" class="kakao-btn top-app-share" data-act="shareApp" aria-label="카톡으로 앱 공유하기">' + KAKAO_ICON + '<span>카톡으로 앱 공유하기</span></button>' +
     '<div class="date-nav">' +
       '<button type="button" class="dn-btn" data-act="prevDay"><span aria-hidden="true">‹</span> 어제</button>' +
       '<div class="dn-center">' +
@@ -2220,7 +2283,7 @@ function renderFortuneView(chart){
         '<p class="gilil-reason">총운 ' + fmtScore(b.total) + '점으로 이번 주 6일 가운데 가장 높아요. ' + rb.short + '이에요.</p>' +
         '<p class="gilil-timing">' + timing + '</p>' +
       '</div>' +
-      '<button type="button" class="btn line gold" data-act="goLottoFromGilil">이번 주 길일 추천 번호 보기</button>' +
+      '<button type="button" class="btn line gold" data-act="goLuckyFromGilil">사주 길일 추천번호 받기</button>' +
     '</article>' +
 
     '<p class="foot-note">재미와 참고용입니다. 절기 경계·출생지 보정·학파에 따라 풀이가 다를 수 있어요.</p>';
@@ -3128,6 +3191,467 @@ function renderSajuView(chart){
   $('#tabSaju').innerHTML = html;
 }
 
+/* ---------- 탭 4 : 사주 길일 추천번호 (유리돔 추첨) ---------- */
+var KAKAO_ICON = '<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.3 7.6L3 21l1.9-5.7A8.5 8.5 0 1 1 21 11.5z"/></svg>';
+var LUCKY_MAX = 5;
+var luckyTimers = [];
+var lucky = { dome: null, domeRun: false, domeRaf: 0 };
+var DOME_CSS_SIZE = 240;
+
+function luckyElText(el){ return EL_NAMES[el] + '(' + ELEMENTS[el].han + ')'; }
+function luckyEndingsOf(el){
+  var out = [];
+  for (var d = 0; d <= 9; d++){ if (numberEl(d === 0 ? 10 : d) === el) out.push(String(d)); }
+  return out;
+}
+function luckyEndingsText(el){ return '끝수 ' + luckyEndingsOf(el).join('·'); }
+
+/* 사주 원국에서 가장 적은(비어 있는) 오행 — 용신 후보로 삼는 재미용 기준 */
+function sajuLackInfo(chart){
+  var fp = fourPillarsFor(chart.birth, chart.hourBranch);
+  var counts = sajuElementCounts(fp);
+  var minCount = Math.min.apply(null, counts);
+  var minEls = [];
+  for (var i = 0; i < 5; i++){ if (counts[i] === minCount) minEls.push(i); }
+  var lackEl = minEls[0];
+  return { fp: fp, counts: counts, hasHour: !!fp.hour, minCount: minCount, minEls: minEls, lackEl: lackEl, lackCount: counts[lackEl] };
+}
+
+/* 앞으로 7일(오늘부터) 일진 가운데 부족한 오행(용신 후보)을 가장 잘 채워 주는 날을 고른다. */
+function luckyGililFor(chart){
+  var lack = sajuLackInfo(chart);
+  var genEl = generatorOf(lack.lackEl);
+  var ctrlEl = controllerOf(lack.lackEl);
+  var today = todayLocal();
+  var days = [];
+  for (var i = 0; i < 7; i++){
+    var d = addDays(today, i);
+    var g = ganzi(d);
+    var sEl = STEM_EL[g.stem], bEl = BRANCH_EL[g.branch];
+    var sc = 0;
+    if (sEl === lack.lackEl) sc += 4; else if (sEl === genEl) sc += 2; else if (sEl === chart.dayEl) sc += 1; else if (sEl === ctrlEl) sc -= 2;
+    if (bEl === lack.lackEl) sc += 3; else if (bEl === genEl) sc += 2; else if (bEl === ctrlEl) sc -= 2;
+    if (sEl === lack.lackEl && bEl === lack.lackEl) sc += 2;
+    days.push({ date: d, g: g, sEl: sEl, bEl: bEl, score: sc, isToday: i === 0 });
+  }
+  var best = days[0];
+  for (var k = 1; k < days.length; k++){ if (days[k].score > best.score) best = days[k]; }
+  return { lack: lack, genEl: genEl, ctrlEl: ctrlEl, days: days, best: best, today: today };
+}
+function luckyGililLine(lg){
+  var b = lg.best;
+  return (b.date.getMonth() + 1) + '월 ' + b.date.getDate() + '일(' + WDAYS[b.date.getDay()] + ') · ' + ganziShort(b.g) + '일 · 부족한 ' + luckyElText(lg.lack.lackEl) + ' 기운 보강';
+}
+function luckyModeHintText(lg, mode){
+  if (mode === 'random') return '1부터 45까지 모든 숫자를 똑같은 확률로 뽑는 완전 랜덤이에요.';
+  var le = lg.lack.lackEl, ge = lg.genEl;
+  return '부족한 ' + luckyElText(le) + ' 기운(' + luckyEndingsText(le) + ')에 3배, 그걸 낳아 주는 ' + luckyElText(ge) + ' 기운(' + luckyEndingsText(ge) + ')에 2배 무게를 두고 1~45에서 뽑아요. 1~45 공정 추첨이 아닌 기운 가중 방식이에요.';
+}
+
+/* 뽑기: 완전 랜덤(균등) / 사주 길일 추천번호(부족 오행 가중) */
+function pickSixUniform(rand){
+  var pool = [];
+  for (var i = 1; i <= 45; i++) pool.push(i);
+  for (var j = pool.length - 1; j > 0; j--){ var k = Math.floor(rand() * (j + 1)); var t = pool[j]; pool[j] = pool[k]; pool[k] = t; }
+  return pool.slice(0, 6).sort(function(a, b){ return a - b; });
+}
+function pickSixWeighted(rand, wOf){
+  var pool = [];
+  for (var n = 1; n <= 45; n++) pool.push({ n: n, w: wOf(n) });
+  var chosen = [];
+  for (var c = 0; c < 6; c++){
+    var total = 0;
+    for (var i = 0; i < pool.length; i++) total += pool[i].w;
+    var r = rand() * total, acc = 0, idx = pool.length - 1;
+    for (var j = 0; j < pool.length; j++){ acc += pool[j].w; if (r < acc){ idx = j; break; } }
+    chosen.push(pool[idx].n);
+    pool.splice(idx, 1);
+  }
+  return chosen.sort(function(a, b){ return a - b; });
+}
+function luckyWeightOf(el, lackEl, genEl){
+  if (el === lackEl) return 3;
+  if (el === genEl) return 2;
+  return 1;
+}
+
+function luckyStageHtml(nums, dropIdx){
+  var out = '';
+  for (var i = 0; i < 6; i++){
+    if (nums && nums[i] != null) out += '<span class="ball ' + ballCls(nums[i]) + (i === dropIdx ? ' drop' : '') + '">' + nums[i] + '</span>';
+    else out += '<span class="ball empty">?</span>';
+  }
+  return out;
+}
+function renderLuckyStage(nums, dropIdx){
+  state.luckyStage = nums ? nums.slice() : null;
+  state.luckyDropIdx = dropIdx;
+  var st = $('#luckyStage'); if (st) st.innerHTML = luckyStageHtml(nums, dropIdx);
+}
+function luckyDrawBtnText(mode){
+  if (state.luckySpinning) return '추첨 중…';
+  if (state.luckyGames.length >= LUCKY_MAX) return LUCKY_MAX + '게임 다 뽑았어요';
+  var n = state.luckyGames.length + 1;
+  return (mode === 'random' ? '행운 번호 뽑기' : '사주 길일 추천번호 받기') + ' (' + n + '/' + LUCKY_MAX + '게임)';
+}
+function luckyModeCountText(){
+  var g = state.luckyGames || [];
+  if (!g.length) return '';
+  var c = { gilil: 0, random: 0 };
+  g.forEach(function(x){ c[x.mode] = (c[x.mode] || 0) + 1; });
+  var parts = [];
+  if (c.gilil) parts.push('사주 길일 추천번호 ' + c.gilil + '게임');
+  if (c.random) parts.push('완전 랜덤 ' + c.random + '게임');
+  return parts.join(' · ');
+}
+function luckySummaryText(){
+  var chart = userChart(); if (!chart || !state.luckyGames.length) return '';
+  var lg = luckyGililFor(chart);
+  var lines = [];
+  lines.push('오늘의 기운 · 사주 길일 추천번호');
+  lines.push('이번 주 길일: ' + luckyGililLine(lg));
+  lines.push('방식: ' + luckyModeCountText());
+  state.luckyGames.forEach(function(g){ lines.push(g.label + ' : ' + g.nums.map(function(n){ return pad2(n); }).join(' ')); });
+  lines.push('※ 재미로 보는 참고용 번호이며 당첨을 보장하지 않아요.');
+  return lines.join('\n');
+}
+function luckyKakaoShareText(){
+  if (state.luckyGames.length){
+    var chart = userChart();
+    var lg = chart ? luckyGililFor(chart) : null;
+    var lines = ['오늘의 기운 · 사주 길일 추천번호'];
+    if (lg) lines.push('이번 주 길일: ' + luckyGililLine(lg));
+    state.luckyGames.forEach(function(g){ lines.push(g.label + ' : ' + g.nums.map(function(n){ return pad2(n); }).join(' ')); });
+    lines.push('나도 해보기: ' + appShareUrl());
+    return lines.join('\n');
+  }
+  return '오늘의 기운 · 사주 신문 특집면 & 길일 추천번호\n' + appShareUrl();
+}
+
+/* ---------- 유리돔 캔버스 물리 ---------- */
+function domeBallFill(n){ return n <= 10 ? '#E7B32E' : (n <= 20 ? '#2F6BC4' : (n <= 30 ? '#C9473F' : (n <= 40 ? '#5F6672' : '#22855A'))); }
+function domeBallInk(n){ return n <= 10 ? '#2B2000' : '#FFFFFF'; }
+
+function luckyDomeSetup(){
+  var cv = document.getElementById('luckyDome');
+  if (!cv || !cv.getContext){ lucky.dome = null; return; }
+  var ctx = cv.getContext('2d');
+  var S = DOME_CSS_SIZE, CX = S / 2, CY = S / 2, R = S / 2 - 8;
+  var balls = [];
+  for (var n = 1; n <= 45; n++){
+    var ang = Math.random() * Math.PI * 2;
+    var dist = Math.random() * (R - 14);
+    balls.push({ n: n, r: 10, x: CX + Math.cos(ang) * dist, y: CY + Math.sin(ang) * dist,
+      vx: (Math.random() - .5) * 3, vy: (Math.random() - .5) * 3, hidden: false });
+  }
+  lucky.dome = { cv: cv, ctx: ctx, S: S, CX: CX, CY: CY, R: R, balls: balls };
+  luckyDomeFrame();
+}
+function luckyDomeReset(){
+  if (!lucky.dome) return;
+  var bs = lucky.dome.balls;
+  for (var i = 0; i < bs.length; i++) bs[i].hidden = false;
+  if (!lucky.domeRun) luckyDomeFrame();
+}
+function luckyDomeHide(num){
+  if (!lucky.dome) return;
+  var bs = lucky.dome.balls;
+  for (var i = 0; i < bs.length; i++){ if (bs[i].n === num){ bs[i].hidden = true; break; } }
+}
+function luckyDomeFrame(){
+  var D = lucky.dome; if (!D) return;
+  var ctx = D.ctx, W = D.S, H = D.S, CX = D.CX, CY = D.CY, R = D.R;
+  var sx = D.cv.width / W, sy = D.cv.height / H;
+  ctx.setTransform(sx, 0, 0, sy, 0, 0);
+  ctx.clearRect(0, 0, W, H);
+  var spinning = !!state.luckySpinning;
+  var power = spinning ? 1 : 0.25;
+  var gravity = spinning ? 0.07 : 0.15;
+  var swirl = spinning ? 0.95 : 0.08;
+  var balls = D.balls, i, b;
+  for (i = 0; i < balls.length; i++){
+    b = balls[i];
+    if (b.hidden) continue;
+    b.vy += gravity;
+    if (spinning){
+      var dxB = b.x - CX;
+      if (b.y > CY + R * 0.28 && Math.abs(dxB) < R * 0.72){
+        b.vy -= (0.68 + Math.random() * 0.6) * power;
+        b.vx += (Math.random() - 0.5) * 1.2;
+      }
+      var dx = b.x - CX, dy = b.y - CY;
+      var len = Math.sqrt(dx * dx + dy * dy) || 1;
+      b.vx += (-dy / len) * 0.095 * swirl;
+      b.vy += (dx / len) * 0.095 * swirl;
+    }
+    var damp = spinning ? 0.985 : 0.955;
+    b.vx *= damp; b.vy *= damp;
+    b.x += b.vx; b.y += b.vy;
+    var rx = b.x - CX, ry = b.y - CY;
+    var d = Math.sqrt(rx * rx + ry * ry);
+    var maxD = R - b.r;
+    if (d > maxD){
+      var nx = rx / d, ny = ry / d;
+      b.x = CX + nx * maxD; b.y = CY + ny * maxD;
+      var dot = b.vx * nx + b.vy * ny;
+      b.vx -= 1.65 * dot * nx; b.vy -= 1.65 * dot * ny;
+      if (spinning){ b.vx += (Math.random() - 0.5) * 0.6; b.vy -= Math.random() * 0.45; }
+    }
+  }
+  /* 공끼리 가볍게 부딪히게 */
+  for (var a = 0; a < balls.length; a++){
+    var A = balls[a]; if (A.hidden) continue;
+    for (var c = a + 1; c < balls.length; c++){
+      var B = balls[c]; if (B.hidden) continue;
+      var ddx = B.x - A.x, ddy = B.y - A.y;
+      var dist = Math.sqrt(ddx * ddx + ddy * ddy);
+      var minD = A.r + B.r;
+      if (dist > 0.01 && dist < minD){
+        var nxx = ddx / dist, nyy = ddy / dist;
+        var push = (minD - dist) / 2;
+        A.x -= nxx * push; A.y -= nyy * push;
+        B.x += nxx * push; B.y += nyy * push;
+        var rel = (B.vx - A.vx) * nxx + (B.vy - A.vy) * nyy;
+        if (rel < 0){
+          var imp = rel * 0.9;
+          A.vx += imp * nxx; A.vy += imp * nyy;
+          B.vx -= imp * nxx; B.vy -= imp * nyy;
+        }
+      }
+    }
+  }
+  for (i = 0; i < balls.length; i++){
+    b = balls[i];
+    if (b.hidden) continue;
+    ctx.beginPath(); ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+    ctx.fillStyle = domeBallFill(b.n); ctx.fill();
+    ctx.beginPath(); ctx.arc(b.x - 3.2, b.y - 3.2, 2.7, 0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(255,255,255,0.30)'; ctx.fill();
+    ctx.fillStyle = domeBallInk(b.n);
+    ctx.font = '800 9px Pretendard, "Noto Sans KR", system-ui, sans-serif';
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText(String(b.n), b.x, b.y + 0.5);
+  }
+  ctx.beginPath(); ctx.arc(CX - 46, CY - 46, 30, 0, Math.PI * 2);
+  ctx.fillStyle = 'rgba(255,255,255,0.13)'; ctx.fill();
+}
+function luckyDomeStep(){
+  if (!lucky.domeRun || !lucky.dome) return;
+  luckyDomeFrame();
+  lucky.domeRaf = requestAnimationFrame(luckyDomeStep);
+}
+function luckyDomeStart(){
+  if (!lucky.dome || lucky.domeRun) return;
+  lucky.domeRun = true;
+  lucky.domeRaf = requestAnimationFrame(luckyDomeStep);
+}
+function luckyDomeStop(){
+  lucky.domeRun = false;
+  if (lucky.domeRaf){ try { cancelAnimationFrame(lucky.domeRaf); } catch(e){} lucky.domeRaf = 0; }
+}
+
+function renderLuckyParts(){
+  var chart = userChart(); if (!chart) return;
+  var lg = luckyGililFor(chart);
+  var mode = state.luckyMode === 'random' ? 'random' : 'gilil';
+  $$('#luckyDraw .seg-btn').forEach(function(bt){
+    var on = bt.getAttribute('data-lmode') === mode;
+    bt.classList.toggle('on', on); bt.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
+  var hint = $('#luckyModeHint'); if (hint) hint.textContent = luckyModeHintText(lg, mode);
+  var btn = $('#luckyDrawBtn');
+  if (btn){ btn.textContent = luckyDrawBtnText(mode); btn.disabled = state.luckySpinning || state.luckyGames.length >= LUCKY_MAX; }
+  var cnt = $('#luckyCount'); if (cnt) cnt.textContent = state.luckyGames.length + ' / ' + LUCKY_MAX + ' 게임';
+  var gl = $('#luckyGames');
+  if (gl) gl.innerHTML = state.luckyGames.length ? gameRowsHtml(state.luckyGames, false) : '<div class="game-empty">아직 뽑은 번호가 없어요. 아래 버튼을 누르면 여기에 번호가 나와요.</div>';
+  var sum = $('#luckySummary'); if (sum) sum.textContent = luckySummaryText();
+  var st = $('#luckyStage'); if (st) st.innerHTML = luckyStageHtml(state.luckyStage, state.luckyDropIdx);
+  var rb = $('#luckyResetBtn'); if (rb) rb.disabled = state.luckySpinning;
+}
+function clearLuckyTimers(){ while (luckyTimers.length){ clearTimeout(luckyTimers.pop()); } }
+
+function renderLuckyView(chart){
+  var lg = luckyGililFor(chart);
+  var lack = lg.lack;
+  var le = lack.lackEl, ge = lg.genEl;
+  var b = lg.best;
+  var mode = state.luckyMode === 'random' ? 'random' : 'gilil';
+  var hasHour = lack.hasHour;
+  var dd = Math.round((Date.UTC(b.date.getFullYear(), b.date.getMonth(), b.date.getDate()) - Date.UTC(lg.today.getFullYear(), lg.today.getMonth(), lg.today.getDate())) / 86400000);
+  var when = dd === 0 ? '오늘이 바로 길일이에요.' : (dd === 1 ? '내일이 길일이에요.' : dd + '일 뒤가 길일이에요.');
+  var lackCntTxt = lack.lackCount === 0 ? '비어 있어요(0개)' : '가장 적어요(' + lack.lackCount + '개)';
+  var tieTxt = lack.minEls.length > 1 ? ' ' + lack.minEls.map(function(x){ return EL_NAMES[x]; }).join('·') + ' 기운이 나란히 적어, 그중 ' + EL_NAMES[le] + ' 기운을 기준으로 봤어요.' : '';
+  var lastDay = lg.days[6].date;
+  var rngTxt = (lg.today.getMonth() + 1) + '월 ' + lg.today.getDate() + '일 ~ ' + (lastDay.getMonth() + 1) + '월 ' + lastDay.getDate() + '일';
+  var gamesHtml = state.luckyGames.length ? gameRowsHtml(state.luckyGames, false) : '<div class="game-empty">아직 뽑은 번호가 없어요. 아래 버튼을 누르면 여기에 번호가 나와요.</div>';
+
+  var html = '' +
+    '<article class="paper lucky-card" id="luckyGilil">' +
+      '<div class="sec-head"><h3 class="sec-title">사주 길일 추천번호</h3><span class="sec-sub">앞으로 7일 · 내 사주 기준</span></div>' +
+      '<div class="lucky-gilil">' +
+        '<span class="seal sm" aria-hidden="true">吉</span>' +
+        '<div>' +
+          '<span class="lg-tag">이번 주 길일</span>' +
+          '<b class="lg-date">' + (b.date.getMonth() + 1) + '월 ' + b.date.getDate() + '일(' + WDAYS[b.date.getDay()] + ') · ' + ganziShort(b.g) + '일</b>' +
+          '<span class="lg-sub">부족한 ' + luckyElText(le) + ' 기운 보강</span>' +
+        '</div>' +
+      '</div>' +
+      '<p class="caption">' + when + ' (' + rngTxt + ' 중 가장 잘 맞는 날) 사주 원국 ' + (hasHour ? '8글자' : '6글자') + '에서 ' + luckyElText(le) + ' 기운이 ' + lackCntTxt + '.' + esc(tieTxt) + '</p>' +
+      '<div class="lucky-formula"><b>왜 이 날?</b> ' + luckyElText(le) + ' 기운을 낳아 주는 ' + luckyElText(ge) + ' 기운까지 더해, 그날 일진(천간·지지)의 오행이 가장 잘 맞는 날을 앞으로 7일에서 골랐어요. 재미로 보는 참고용 길일이고, 정통 용신·택일은 태어난 시간과 계절까지 따로 봐야 해요.</div>' +
+    '</article>' +
+
+    '<article class="paper lucky-draw-card" id="luckyDraw">' +
+      '<h3 class="sec-title">사주 길일 추천번호 받기</h3>' +
+      '<div class="seg" role="group" aria-label="번호 뽑기 방식">' +
+        '<button type="button" class="seg-btn' + (mode === 'gilil' ? ' on' : '') + '" data-act="setLuckyMode" data-lmode="gilil" aria-pressed="' + (mode === 'gilil' ? 'true' : 'false') + '">사주 길일 추천번호</button>' +
+        '<button type="button" class="seg-btn' + (mode === 'random' ? ' on' : '') + '" data-act="setLuckyMode" data-lmode="random" aria-pressed="' + (mode === 'random' ? 'true' : 'false') + '">완전 랜덤</button>' +
+      '</div>' +
+      '<p class="caption" id="luckyModeHint">' + esc(luckyModeHintText(lg, mode)) + '</p>' +
+      '<div class="dome-wrap">' +
+        '<div class="dome-box"><canvas id="luckyDome" width="480" height="480" role="img" aria-label="번호 45개가 섞이는 유리돔"></canvas></div>' +
+        '<div class="dome-base" aria-hidden="true"></div>' +
+        '<div class="chute-label" id="luckyStatus">' + (state.luckySpinning ? '공을 힘차게 섞는 중…' : (state.luckyGames.length >= LUCKY_MAX ? LUCKY_MAX + '게임을 다 뽑았어요.' : '버튼을 누르면 추첨이 시작돼요')) + '</div>' +
+      '</div>' +
+      '<div class="lucky-stage" id="luckyStage">' + luckyStageHtml(state.luckyStage, state.luckyDropIdx) + '</div>' +
+      '<button type="button" class="btn primary big" id="luckyDrawBtn" data-act="luckyDraw"' + (state.luckySpinning || state.luckyGames.length >= LUCKY_MAX ? ' disabled' : '') + '>' + luckyDrawBtnText(mode) + '</button>' +
+      '<div class="btn-row">' +
+        '<button type="button" class="btn line" id="luckyResetBtn" data-act="luckyReset"' + (state.luckySpinning ? ' disabled' : '') + '>초기화</button>' +
+        '<button type="button" class="btn line" data-act="luckyCopy">요약 복사</button>' +
+      '</div>' +
+      '<div class="field-block">' +
+        '<div class="fb-head"><span class="fb-label">뽑은 게임</span><span class="fb-val" id="luckyCount">' + state.luckyGames.length + ' / ' + LUCKY_MAX + ' 게임</span></div>' +
+        '<div class="game-list" id="luckyGames">' + gamesHtml + '</div>' +
+      '</div>' +
+      '<div class="lucky-summary" id="luckySummary" aria-label="길게 눌러 복사하는 요약 줄">' + esc(luckySummaryText()) + '</div>' +
+      '<p class="caption">위 요약 줄은 <b>길게 눌러 복사</b>할 수 있어요.</p>' +
+      '<button type="button" class="kakao-btn lucky-kakao" data-act="shareLuckyKakao" aria-label="카톡으로 보내기">' + KAKAO_ICON + '<span>카톡으로 보내기</span></button>' +
+      '<p class="caption">재미로 보는 참고용 번호이며 당첨을 보장하지 않아요.</p>' +
+    '</article>' +
+
+    '<article class="paper lucky-app-card">' +
+      '<h3 class="sec-title">친구에게 오늘의 기운 보내기</h3>' +
+      '<p class="caption">생년월일 없이 누구나 빈 화면에서 바로 열 수 있는 링크를 카톡으로 보내요.</p>' +
+      '<button type="button" class="kakao-btn lucky-kakao" data-act="shareApp" aria-label="카톡으로 앱 공유하기">' + KAKAO_ICON + '<span>카톡으로 앱 공유하기</span></button>' +
+      '<p class="lucky-url">' + esc(appShareUrl()) + '</p>' +
+    '</article>';
+
+  $('#tabLucky').innerHTML = html;
+  luckyDomeStop();
+  lucky.dome = null;
+  if (state.tab === 'lucky'){ luckyDomeSetup(); luckyDomeStart(); }
+}
+
+function startLuckyDraw(){
+  if (state.luckySpinning) return;
+  if (state.luckyGames.length >= LUCKY_MAX){ toast(LUCKY_MAX + '게임을 다 뽑았어요. 초기화를 누르면 다시 뽑을 수 있어요.'); return; }
+  var chart = userChart(); if (!chart) return;
+  var lg = luckyGililFor(chart);
+  var mode = state.luckyMode === 'random' ? 'random' : 'gilil';
+  var six;
+  if (mode === 'gilil'){
+    var le = lg.lack.lackEl, ge = lg.genEl;
+    six = pickSixWeighted(secureRand, function(n){ return luckyWeightOf(numberEl(n), le, ge); });
+  } else {
+    six = pickSixUniform(secureRand);
+  }
+  clearLuckyTimers();
+  state.luckySpinning = true;
+  state.luckyDropIdx = -1;
+  luckyDomeReset();
+  if (lucky.dome){
+    var bs = lucky.dome.balls;
+    for (var i = 0; i < bs.length; i++){ bs[i].vy -= 2.6 + Math.random() * 3.4; bs[i].vx += (Math.random() - .5) * 5; }
+    luckyDomeStart();
+  }
+  var statusEl = $('#luckyStatus');
+  if (statusEl) statusEl.textContent = '공을 힘차게 섞는 중…';
+  renderLuckyStage(null, -1);
+  renderLuckyParts();
+  var reduced = false;
+  try { reduced = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); } catch(e){}
+  var gap = reduced ? 70 : 480, lead = reduced ? 80 : 900, tail = reduced ? 50 : 420;
+  var shown = [null, null, null, null, null, null];
+  var idx = 0;
+  function pullNext(){
+    var num = six[idx];
+    luckyDomeHide(num);
+    shown[idx] = num;
+    if (statusEl) statusEl.textContent = (idx + 1) + '번째 공: ' + num + '번!';
+    renderLuckyStage(shown, idx);
+    idx++;
+    if (idx < 6){
+      luckyTimers.push(setTimeout(pullNext, gap));
+    } else {
+      luckyTimers.push(setTimeout(function(){
+        var sorted = six.slice().sort(function(a, b){ return a - b; });
+        state.luckyGames.push({ label: LETTERS[state.luckyGames.length], nums: sorted, mode: mode });
+        state.luckySpinning = false;
+        renderLuckyStage(sorted, -1);
+        if (statusEl) statusEl.textContent = state.luckyGames.length + '게임 추첨 완료!' + (state.luckyGames.length >= LUCKY_MAX ? ' ' + LUCKY_MAX + '게임을 다 뽑았어요.' : '');
+        renderLuckyParts();
+        toast(state.luckyGames.length + '게임 추첨 완료!');
+      }, tail));
+    }
+  }
+  luckyTimers.push(setTimeout(pullNext, lead));
+}
+function resetLuckyDraw(){
+  if (state.luckySpinning) return;
+  clearLuckyTimers();
+  state.luckyGames = []; state.luckyStage = null; state.luckyDropIdx = -1;
+  luckyDomeReset();
+  var st = $('#luckyStatus'); if (st) st.textContent = '버튼을 누르면 추첨이 시작돼요';
+  renderLuckyParts();
+  toast('뽑은 번호를 비웠어요.');
+}
+function resetLuckyState(){
+  clearLuckyTimers();
+  state.luckySpinning = false; state.luckyGames = []; state.luckyStage = null; state.luckyDropIdx = -1;
+  luckyDomeStop();
+  lucky.dome = null;
+}
+
+/* ---------- 카톡으로 보내기 / 앱 공유 (navigator.share 우선 · 문구 시트 폴백, 클립보드 API 미사용) ---------- */
+var textBlobUrl = '';
+function setTextDownloadLink(text){
+  var a = $('#textSheetDownload'); if (!a) return;
+  try {
+    var href = '';
+    if (window.Blob && window.URL && URL.createObjectURL){
+      try {
+        if (textBlobUrl){ try { URL.revokeObjectURL(textBlobUrl); } catch(e0){} textBlobUrl = ''; }
+        textBlobUrl = URL.createObjectURL(new Blob([String(text || '')], { type: 'text/plain;charset=utf-8' }));
+        href = textBlobUrl;
+      } catch(e1){ href = ''; }
+    }
+    if (!href) href = 'data:text/plain;charset=utf-8,' + encodeURIComponent(String(text || ''));
+    a.href = href;
+    a.setAttribute('download', '오늘의기운-공유문구.txt');
+  } catch(e){}
+}
+function kakaoShareSend(title, text){
+  if (!text){ toast('보낼 내용이 없어요.'); return; }
+  var t = title || APP_LINK_TITLE;
+  var nav = window.navigator || {};
+  if (typeof nav.share === 'function'){
+    try {
+      var res = nav.share({ title: t, text: text });
+      if (res && typeof res.then === 'function'){
+        res.then(function(){}).catch(function(err){
+          if (err && err.name === 'AbortError') return;
+          showTextSheet(t + ' · 카톡으로 보내기', text, '복사했어요! 카톡에 붙여넣기 하세요.');
+          toast('공유 창이 안 열려요. 아래 문구를 길게 눌러 복사하거나 txt로 저장해 주세요.');
+        });
+        return;
+      }
+      return;
+    } catch(e){ /* 아래 문구 시트로 */ }
+  }
+  showTextSheet(t + ' · 카톡으로 보내기', text, '복사했어요! 카톡에 붙여넣기 하세요.');
+  toast('아래 문구를 길게 눌러 복사하거나 ‘txt 저장’으로 보내 주세요.');
+}
+function shareLuckyKakao(){ kakaoShareSend('오늘의 기운 · 사주 길일 추천번호', luckyKakaoShareText()); }
+
 /* ---------- 탭 3 : 로또 번호 ---------- */
 function gameRowsHtml(games, anim){
   return games.map(function(g, ri){
@@ -3268,6 +3792,7 @@ function renderLottoView(chart){
 function renderFortuneOnly(){ var c = userChart(); if (c) renderFortuneView(c); }
 function renderSajuOnly(){ var c = userChart(); if (c) renderSajuView(c); }
 function renderLottoOnly(){ var c = userChart(); if (c) renderLottoView(c); }
+function renderLuckyOnly(){ var c = userChart(); if (c) renderLuckyView(c); }
 
 /* ================= 공유 시트 ================= */
 function dataUrlToBlob(dataUrl){
@@ -3355,6 +3880,7 @@ function openTextRaw(title, text, okMsg){
   textSheetOkMsg = okMsg || '복사했어요! 카톡에 붙여넣기 하세요.';
   var t = $('#textSheetTitle'); if (t) t.textContent = textSheetTitle;
   var box = $('#textSheetBox'); if (box) box.value = textSheetText;
+  setTextDownloadLink(textSheetText);
   var bd = $('#textBackdrop'); if (!bd) return;
   bd.hidden = false;
   textOpenFlag = true;
@@ -3444,34 +3970,18 @@ function appLinkUrl(){
   return String((window.location && window.location.href) || '').split('#')[0].split('?')[0];
 }
 var APP_LINK_TITLE = '오늘의 기운';
-var APP_LINK_TEXT = '오늘의 기운 — 생년월일만 넣으면 오늘 운세·오행 그래프·사주 인물 특집면까지 한 장에 보여 드려요.';
+var APP_LINK_TEXT = '오늘의 기운 — 생년월일만 넣으면 오늘 운세·사주 인물 특집면·이번 주 길일 추천번호까지 한 번에 보여 드려요.';
 var APP_LINK_OK_MSG = '링크를 복사했어요! 카톡에 붙여넣기 하세요.';
 var APP_LINK_TEXT_TITLE = '친구에게 보낼 앱 링크';
+function appShareUrl(){ return appLinkUrl(); }
 function syncAppLinkUi(){
-  var el = $('#appLinkUrl'); if (el) el.textContent = appLinkUrl();
+  var el = $('#appLinkUrl'); if (el) el.textContent = appShareUrl();
 }
 function copyAppLink(){
-  doCopy(APP_LINK_TEXT + ' ' + appLinkUrl(), APP_LINK_OK_MSG, APP_LINK_TEXT_TITLE);
+  doCopy(APP_LINK_TEXT + '\n' + appShareUrl(), APP_LINK_OK_MSG, APP_LINK_TEXT_TITLE);
 }
-/* 휴대폰 공유 창(navigator.share: 제목·문구·주소) → 안 되면 자동 복사 → 복사도 막히면 길게 눌러 복사하는 문구 시트 */
-function shareAppLink(){
-  var url = appLinkUrl();
-  var nav = window.navigator || {};
-  if (typeof nav.share === 'function'){
-    try {
-      var res = nav.share({ title: APP_LINK_TITLE, text: APP_LINK_TEXT, url: url });
-      if (res && typeof res.then === 'function'){
-        res.then(function(){}).catch(function(err){
-          if (err && err.name === 'AbortError') return;
-          copyAppLink();
-        });
-        return;
-      }
-      return;
-    } catch(e){ /* 아래 복사로 */ }
-  }
-  copyAppLink();
-}
+/* navigator.share(휴대폰 공유 창 → 카톡) → 없거나 막히면 화면 안 문구 시트(길게 눌러 복사·txt 저장) */
+function shareAppLink(){ kakaoShareSend(APP_LINK_TITLE, APP_LINK_TEXT + '\n' + appShareUrl()); }
 
 /* ================= 프로필 저장 / 지우기 ================= */
 function onSubmitProfile(e){
@@ -3510,6 +4020,7 @@ function onSubmitProfile(e){
   state.offset = 0;
   state.wipeArmedAt = 0;
   state.generated = null;
+  resetLuckyState();
   if (wasEditing){
     /* 정보 수정 저장: 이전 화면으로 돌아가며 새 값으로 다시 그린다 */
     if (histMode === 'push' && history.state && history.state.df && history.state.edit){ history.back(); }
@@ -3543,6 +4054,7 @@ function wipeProfile(){
   storageDel(LS.nick); storageDel(LS.birth); storageDel(LS.time);
   state.nick = ''; state.birth = ''; state.time = '';
   state.editing = false; state.offset = 0; state.generated = null;
+  resetLuckyState();
   state.pendingTarget = null;
   state.fixed.clear(); state.excluded.clear();
   state.wipeArmedAt = 0;
@@ -3674,9 +4186,34 @@ function onClick(e){
     case 'tabSaju':
       if (state.tab !== 'saju'){ state.tab = 'saju'; renderTabs(); pushView(); try { window.scrollTo(0, 0); } catch(e3){} }
       break;
+    case 'tabLucky':
+      if (state.tab !== 'lucky'){ state.tab = 'lucky'; renderTabs(); renderLuckyOnly(); pushView(); try { window.scrollTo(0, 0); } catch(e3){} }
+      break;
     case 'tabLotto':
       if (state.tab !== 'lotto'){ state.tab = 'lotto'; renderTabs(); pushView(); try { window.scrollTo(0, 0); } catch(e3){} }
       break;
+    case 'goLuckyFromGilil':
+      if (state.tab !== 'lucky'){ state.tab = 'lucky'; renderTabs(); renderLuckyOnly(); pushView(); }
+      try { window.scrollTo(0, 0); } catch(e3){}
+      break;
+    case 'shareApp': shareAppLink(); break;
+    case 'shareLuckyKakao': shareLuckyKakao(); break;
+    case 'setLuckyMode': {
+      var lmode = el.getAttribute('data-lmode');
+      if (lmode !== 'gilil' && lmode !== 'random') break;
+      if (state.luckyMode === lmode) break;
+      state.luckyMode = lmode;
+      renderLuckyParts();
+      break;
+    }
+    case 'luckyDraw': startLuckyDraw(); break;
+    case 'luckyReset': resetLuckyDraw(); break;
+    case 'luckyCopy': {
+      var ltxt = luckySummaryText();
+      if (!ltxt){ toast('먼저 번호를 뽑아 주세요.'); break; }
+      doCopy(ltxt, '복사했어요! 카톡에 붙여넣기 하세요.', '사주 길일 추천번호 · 카톡 문구');
+      break;
+    }
     case 'goLottoFromGilil':
       if (state.tab !== 'lotto'){ state.tab = 'lotto'; renderTabs(); pushView(); }
       try { window.scrollTo(0, 0); } catch(e3){}
