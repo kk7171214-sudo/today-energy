@@ -620,6 +620,59 @@ body.sheet-lock .toast{ bottom:auto; top:calc(14px + env(safe-area-inset-top)); 
 .og-note b{ display:block; font-size:12.5px; color:var(--gold); font-weight:700; }
 .og-note p{ margin-top:4px; font-size:13.5px; line-height:1.62; color:var(--ink-soft); }
 
+/* ---------- 오행 오각형 · 억부 보완 기운 ---------- */
+.ohang-pent{ margin-top:14px; padding:12px 8px 8px; border:1.5px solid var(--line); border-radius:16px; background:var(--sheet-2); }
+.op-head{ display:flex; align-items:baseline; justify-content:center; gap:8px; flex-wrap:wrap; text-align:center; }
+.op-head b{ font-family:Hahmlet, "Noto Serif KR", "Noto Serif CJK KR", serif; font-size:15.5px; font-weight:700; color:var(--ink); }
+.op-head span{ font-size:11.5px; color:var(--ink-mute); }
+.ohang-pent svg{ display:block; width:100%; max-width:360px; height:auto; margin:2px auto 0; }
+.pn-arrow{ stroke:var(--gold-line); stroke-width:1.7; fill:none; stroke-linecap:round; }
+.pn-arrowhead{ fill:var(--gold-line); }
+.pn-node .pn-core{ fill:var(--sheet); stroke:var(--elc); stroke-width:2.2; }
+.pn-node.strong .pn-core{ fill:var(--elc); fill-opacity:.16; stroke-width:3; }
+.pn-halo{ fill:none; }
+.pn-halo-strong{ stroke:var(--gold); stroke-width:2; }
+.pn-halo-fill{ stroke:var(--seal); stroke-width:2.2; stroke-dasharray:5 3.6; stroke-linecap:round; }
+.pn-han{ font-family:Hahmlet, "Noto Serif KR", "Noto Serif CJK KR", serif; font-size:21px; font-weight:700; fill:var(--elc); text-anchor:middle; }
+.pn-cnt{ font-family:Pretendard, "Noto Sans KR", sans-serif; font-size:10.5px; font-weight:700; fill:var(--ink-soft); text-anchor:middle; }
+.pn-pill text{ font-family:Pretendard, "Noto Sans KR", sans-serif; font-size:9.5px; font-weight:800; text-anchor:middle; letter-spacing:-.02em; }
+.pn-pill.strong rect{ fill:var(--gold); }
+.pn-pill.strong text{ fill:var(--sheet); }
+.pn-pill.fill rect{ fill:var(--seal); }
+.pn-pill.fill text{ fill:#fff; }
+.pn-pill.both rect{ fill:var(--seal); stroke:var(--gold); stroke-width:1.6; }
+.pn-pill.both text{ fill:#fff; }
+.ohang-pent-legend{ display:flex; justify-content:center; gap:6px 14px; flex-wrap:wrap; margin-top:2px; font-size:12px; color:var(--ink-soft); line-height:1.5; }
+.ohang-pent-legend span{ display:inline-flex; align-items:center; gap:5px; white-space:nowrap; }
+.ohang-pent-legend i{ width:13px; height:13px; border-radius:50%; display:inline-block; flex:none; }
+.ohang-pent-legend i.lg-strong{ border:2.5px solid var(--gold); }
+.ohang-pent-legend i.lg-fill{ border:2px dashed var(--seal); }
+@media (prefers-color-scheme: dark){
+  .pn-halo-fill{ stroke:var(--cheong); }
+  .pn-pill.fill rect, .pn-pill.both rect{ fill:var(--cheong); }
+  .pn-pill.fill text, .pn-pill.both text{ fill:var(--on-cheong); }
+  .ohang-pent-legend i.lg-fill{ border-color:var(--cheong); }
+}
+.ohang-dual{ display:grid; grid-template-columns:1fr; gap:8px; margin-top:12px; }
+.od-box{ padding:12px 13px; border-radius:14px; border:1.5px solid var(--line); background:var(--sheet-2); }
+.od-box.od-fill{ border-color:var(--gold-line); background:var(--gold-soft); }
+.od-tag{ display:block; font-size:12px; font-weight:800; color:var(--ink-mute); line-height:1.4; }
+.od-fill .od-tag{ color:var(--gold); }
+.od-tag em{ font-style:normal; font-size:10.5px; font-weight:700; margin-left:5px; padding:1px 6px 2px; border-radius:99px; background:var(--sheet); border:1px solid var(--gold-line); color:var(--gold); }
+.od-main{ display:block; margin-top:5px; font-family:Hahmlet, "Noto Serif KR", "Noto Serif CJK KR", serif; font-size:19px; font-weight:800; line-height:1.35; color:var(--ink); }
+.od-main small{ font-family:Pretendard, "Noto Sans KR", sans-serif; font-size:13px; font-weight:700; color:var(--ink-soft); }
+.od-box p{ margin-top:5px; font-size:13px; line-height:1.62; color:var(--ink-soft); }
+.od-colors{ display:grid; grid-template-columns:1fr; gap:6px; margin-top:9px; }
+.od-color{ display:flex; align-items:flex-start; gap:9px; padding:8px 10px; border-radius:11px; background:var(--sheet); border:1px solid var(--line); }
+.od-sw{ display:inline-flex; flex:none; margin-top:3px; }
+.od-sw i{ width:15px; height:15px; border-radius:50%; display:inline-block; box-shadow:0 0 0 1px var(--line); }
+.od-sw i + i{ margin-left:-4px; }
+.od-color > div{ min-width:0; }
+.od-cmain{ font-family:Hahmlet, "Noto Serif KR", "Noto Serif CJK KR", serif; font-size:15px; font-weight:700; color:var(--cheong); margin-right:5px; }
+.od-cname{ font-size:13.5px; font-weight:800; color:var(--ink); }
+.od-color small{ display:block; font-size:12.3px; color:var(--ink-soft); line-height:1.5; margin-top:1px; }
+.ohang-ref-note{ margin-top:10px; font-size:12px; color:var(--ink-mute); text-align:center; line-height:1.5; }
+
 /* ---------- 사주 인물 특집면 (빈티지 신문) ---------- */
 .np-card{ padding-left:10px; padding-right:10px; }
 .np-card > .sec-head, .np-card > .caption{ padding-left:8px; padding-right:8px; }
@@ -1253,11 +1306,11 @@ var HOURS = [
 ];
 
 var ELEMENTS = [
-  { nat:'나무', han:'木', colors:[{name:'청록', hex:'#2E8B6E'},{name:'연두', hex:'#7FA650'}], items:['청록 양말','초록 볼펜','잎사귀 휴대폰 배경','연두색 텀블러','초록 손수건','화분 곁 자리'] },
-  { nat:'불',   han:'火', colors:[{name:'주홍', hex:'#C4462F'},{name:'복숭아', hex:'#E08263'}], items:['붉은 양말','주황 볼펜','노을 휴대폰 배경','따뜻한 홍차 한 잔','빨간 머그컵','복숭아색 메모지'] },
-  { nat:'흙',   han:'土', colors:[{name:'황토', hex:'#B9852B'},{name:'베이지', hex:'#C9B38C'}], items:['노란 양말','황토색 머플러','베이지 가죽 수첩','누런 텀블러','흙빛 휴대폰 배경','카멜색 볼펜'] },
-  { nat:'쇠',   han:'金', colors:[{name:'금빛', hex:'#B08A26'},{name:'은회색', hex:'#8F979F'}], items:['흰 양말','은색 시계','금속 볼펜','흰 셔츠','회색 휴대폰 배경','금빛 열쇠고리'] },
-  { nat:'물',   han:'水', colors:[{name:'먹빛', hex:'#262C35'},{name:'남색', hex:'#2F4E86'}], items:['검정 양말','남색 머플러','파란 볼펜','밤하늘 휴대폰 배경','먹빛 텀블러','네이비 손수건'] }
+  { nat:'나무', han:'木', colors:[{name:'초록', hex:'#3A8F55'},{name:'청록', hex:'#2E8B6E'}], items:['초록 양말','청록 볼펜','잎사귀 휴대폰 배경','화분 곁 자리','초록 손수건','나무 소품'] },
+  { nat:'불',   han:'火', colors:[{name:'빨강', hex:'#C4462F'},{name:'보라', hex:'#7A4AA8'}], items:['빨간 양말','따뜻한 조명 곁 자리','노을 휴대폰 배경','빨간 머그컵','보라색 포인트 소품','따뜻한 차 한 잔'] },
+  { nat:'흙',   han:'土', colors:[{name:'노랑', hex:'#D9A62E'},{name:'베이지', hex:'#C9B38C'}], items:['노란 양말','베이지 가죽 수첩','황토빛 도자기','누런 텀블러','황토색 머플러','카멜색 볼펜'] },
+  { nat:'쇠',   han:'金', colors:[{name:'흰색', hex:'#F4F2EA'},{name:'은색', hex:'#A3ABB3'}], items:['흰 양말','은빛 시계','은빛 악세서리','흰 셔츠','깔끔한 금속 볼펜','은색 열쇠고리'] },
+  { nat:'물',   han:'水', colors:[{name:'검정', hex:'#1D2229'},{name:'남색', hex:'#2F4E86'},{name:'진파랑', hex:'#1E4FB0'}], items:['검정 양말','남색 머플러','네이비 지갑','파란 볼펜','밤하늘 휴대폰 배경','물가 산책'] }
 ];
 
 var REL_BASE = {
@@ -2553,11 +2606,11 @@ var OH_OVER = [
   '물 기운이 두터워 지혜롭게 읽고 유연하게 흐르는 결이 강해요. 생각과 적응이 빠른 대신, 마음이 흔들리거나 산만해지지 않게 살펴요.'
 ];
 var OH_LACK_TAIL = [
-  '시작하고 뻗는 기운은 배움과 작은 계획으로 채워 주면 좋아요. 색은 청록·연두, 방향은 동쪽이 잘 맞아요.',
-  '표현과 열정은 작게라도 꺼내 보는 연습이 보완이 돼요. 색은 주홍·복숭아, 방향은 남쪽이 잘 맞아요.',
-  '중재와 안정은 규칙적인 생활 리듬으로 채워 주면 좋아요. 색은 황토·베이지, 방향은 중앙이 잘 맞아요.',
-  '결단과 규율은 작은 마감 약속을 지키는 데서 길러져요. 색은 금빛·은회색, 방향은 서쪽이 잘 맞아요.',
-  '지혜와 유연함은 쉼과 충분한 물, 배움으로 채워 주면 좋아요. 색은 먹빛·남색, 방향은 북쪽이 잘 맞아요.'
+  '시작하고 뻗는 기운은 배움과 작은 계획으로 채워 주면 좋아요. 색은 초록·청록, 방향은 동쪽이 잘 맞아요.',
+  '표현과 열정은 작게라도 꺼내 보는 연습이 보완이 돼요. 색은 빨강·보라, 방향은 남쪽이 잘 맞아요.',
+  '중재와 안정은 규칙적인 생활 리듬으로 채워 주면 좋아요. 색은 노랑·베이지, 방향은 중앙이 잘 맞아요.',
+  '결단과 규율은 작은 마감 약속을 지키는 데서 길러져요. 색은 흰색·은색, 방향은 서쪽이 잘 맞아요.',
+  '지혜와 유연함은 쉼과 충분한 물, 배움으로 채워 주면 좋아요. 색은 검정·남색·진파랑, 방향은 북쪽이 잘 맞아요.'
 ];
 var EL_SEEK = [
   '새로 시작하고 함께 키워 갈 사람에게 더 마음이 간다.',
@@ -2688,6 +2741,157 @@ function npSpecialData(chart){
   };
 }
 
+/* ---------- 오행 오각형 · 억부(신강·신약 간이) 보완 기운 ---------- */
+/* 오행 본래 색 — 金은 흰색·은색(황금빛·겨자빛은 金의 색이 아니다). */
+var OH_COLOR_GUIDE = [
+  { colors:'초록·청록', items:'나무 소품, 식물, 초록 소지품', sw:['#3A8F55','#2E8B6E'] },
+  { colors:'빨강·보라', items:'포인트 소품, 따뜻한 조명', sw:['#C4462F','#7A4AA8'] },
+  { colors:'노랑·베이지', items:'도자기, 황토빛 소품', sw:['#D9A62E','#C9B38C'] },
+  { colors:'흰색·은색', items:'은빛 악세서리, 깔끔한 금속 소품', sw:['#F4F2EA','#A3ABB3'] },
+  { colors:'검정·남색·진파랑', items:'네이비·블랙 의류·지갑, 물가 산책', sw:['#1D2229','#2F4E86','#1E4FB0'] }
+];
+
+/* 일간을 돕는 기운(비겁+인성)과 덜어 내는 기운(식상+재성+관성)을 가중 비중으로 견줘 신강·신약을 간이 판정한다.
+   글자는 오행 개수대로 세되 월지(월령)에 가장 큰 무게를 주고, 월지가 일간을 생조(득령)하는지 극설(실령)하는지까지 반영한다. */
+function ohangEokbu(fp){
+  var p = [0, 0, 0, 0, 0];
+  function put(el, w){ p[el] += w; }
+  var dayEl = STEM_EL[fp.day.stem];
+  var monthEl = BRANCH_EL[fp.month.branch];
+  put(STEM_EL[fp.year.stem], 1.0);  put(BRANCH_EL[fp.year.branch], 1.0);
+  put(STEM_EL[fp.month.stem], 1.2); put(monthEl, 2.4);                    /* 월지(월령) 가장 무겁게 */
+  put(STEM_EL[fp.day.stem], 1.0);   put(BRANCH_EL[fp.day.branch], 1.5);   /* 일지 = 일간의 뿌리 */
+  if (fp.hour){ put(STEM_EL[fp.hour.stem], 1.0); put(BRANCH_EL[fp.hour.branch], 1.2); }
+  var yinEl = generatorOf(dayEl), biEl = dayEl;
+  var sikEl = GENERATES[dayEl], jaeEl = CONTROLS[dayEl], gwanEl = controllerOf(dayEl);
+  var help = p[yinEl] + p[biEl];
+  var drain = p[sikEl] + p[jaeEl] + p[gwanEl];
+  var mrel = relationOf(dayEl, monthEl);
+  if (mrel === '인성' || mrel === '비겁') help += 1.0;   /* 월지가 나를 생조(득령·득지) */
+  else drain += 1.0;                                     /* 월지가 나를 설기·극(실령) */
+  var ratio = help / (help + drain);
+  var band, fillEls;
+  if (ratio < 0.42){
+    band = '신약';
+    fillEls = [yinEl, biEl];
+  } else if (ratio > 0.58){
+    band = '신강';
+    fillEls = [sikEl, jaeEl, gwanEl].slice().sort(function(a, b){
+      if (p[a] !== p[b]) return p[a] - p[b];
+      return a - b;
+    }).slice(0, 2);
+  } else {
+    band = '중화';
+    fillEls = [0, 1, 2, 3, 4].slice().sort(function(a, b){ return p[a] - p[b]; }).slice(0, 1);
+  }
+  return {
+    band: band, p: p, helpPct: Math.round(ratio * 100), drainPct: 100 - Math.round(ratio * 100),
+    fillEls: fillEls, dayEl: dayEl, monthEl: monthEl, monthRel: mrel,
+    yinEl: yinEl, biEl: biEl, sikEl: sikEl, jaeEl: jaeEl, gwanEl: gwanEl
+  };
+}
+
+/* 오행 오각형: 木 → 火 → 土 → 金 → 水 상생 순환(시계 방향)을 다섯 꼭짓점으로 그리고,
+   과한 기운(가장 많은 오행)은 금빛 고리, 먼저 채워 줄 기운(억부)은 점선 고리로 구분한다. */
+function ohangPentHtml(counts, pcts, eb, strongEls){
+  var CX = 170, CY = 162, R = 92, NR = 26;
+  var degs = [-90, -18, 54, 126, 198];
+  var pts = degs.map(function(a){
+    var rad = a * Math.PI / 180;
+    return { x: CX + R * Math.cos(rad), y: CY + R * Math.sin(rad), ux: Math.cos(rad), uy: Math.sin(rad) };
+  });
+  var strongSet = {}, fillSet = {};
+  strongEls.forEach(function(e){ strongSet[e] = true; });
+  eb.fillEls.forEach(function(e){ fillSet[e] = true; });
+  function f1(v){ return (Math.round(v * 10) / 10).toFixed(1); }
+  var arrows = '';
+  for (var i = 0; i < 5; i++){
+    var a = pts[i], b = pts[(i + 1) % 5];
+    var dx = b.x - a.x, dy = b.y - a.y, len = Math.sqrt(dx * dx + dy * dy);
+    var ux = dx / len, uy = dy / len, px = -uy, py = ux;
+    var sx = a.x + ux * (NR + 9), sy = a.y + uy * (NR + 9);
+    var ex = b.x - ux * (NR + 13), ey = b.y - uy * (NR + 13);
+    var bx = ex - ux * 8.5, by = ey - uy * 8.5;
+    arrows += '<line class="pn-arrow" x1="' + f1(sx) + '" y1="' + f1(sy) + '" x2="' + f1(bx) + '" y2="' + f1(by) + '"/>' +
+      '<polygon class="pn-arrowhead" points="' + f1(ex) + ',' + f1(ey) + ' ' + f1(bx + px * 4.4) + ',' + f1(by + py * 4.4) + ' ' + f1(bx - px * 4.4) + ',' + f1(by - py * 4.4) + '"/>';
+  }
+  var nodes = '';
+  for (var k = 0; k < 5; k++){
+    var pt = pts[k], isStrong = !!strongSet[k], isFill = !!fillSet[k];
+    var cls = 'pn-node' + (isStrong ? ' strong' : '') + (isFill ? ' fill' : '');
+    var halo = isFill ? 37 : (isStrong ? 32 : 0);
+    nodes += '<g class="' + cls + '" data-el="' + k + '" style="--elc:var(' + EL_VARS[k] + ')">';
+    if (isStrong) nodes += '<circle class="pn-halo pn-halo-strong" cx="' + f1(pt.x) + '" cy="' + f1(pt.y) + '" r="32"/>';
+    if (isFill) nodes += '<circle class="pn-halo pn-halo-fill" cx="' + f1(pt.x) + '" cy="' + f1(pt.y) + '" r="37"/>';
+    nodes += '<circle class="pn-core" cx="' + f1(pt.x) + '" cy="' + f1(pt.y) + '" r="' + NR + '"/>' +
+      '<text class="pn-han" x="' + f1(pt.x) + '" y="' + f1(pt.y + 1) + '">' + ELEMENTS[k].han + '</text>' +
+      '<text class="pn-cnt" x="' + f1(pt.x) + '" y="' + f1(pt.y + 16) + '">' + counts[k] + '개</text>';
+    if (isStrong || isFill){
+      var pillTxt = (isStrong && isFill) ? '강함·채울' : (isStrong ? '강함' : '채울 기운');
+      var pw = 15 + pillTxt.replace(/\s/g, '').length * 9.6;
+      var off = halo + 15;
+      var px2 = pt.x + pt.ux * off, py2 = pt.y + pt.uy * off;
+      nodes += '<g class="pn-pill ' + (isStrong && isFill ? 'both' : (isStrong ? 'strong' : 'fill')) + '">' +
+        '<rect x="' + f1(px2 - pw / 2) + '" y="' + f1(py2 - 7.5) + '" width="' + f1(pw) + '" height="15" rx="7.5"/>' +
+        '<text x="' + f1(px2) + '" y="' + f1(py2 + 3.4) + '">' + pillTxt + '</text></g>';
+    }
+    nodes += '</g>';
+  }
+  var strongTxt = strongEls.map(function(e){ return ELEMENTS[e].han; }).join('·');
+  var fillTxt = eb.fillEls.map(function(e){ return ELEMENTS[e].han; }).join('·');
+  var aria = '오행 오각형. ' + EL_NAMES.map(function(n, k){ return n + ' ' + counts[k] + '개 ' + pcts[k] + '%'; }).join(', ') +
+    '. 과한 기운 ' + strongTxt + ', 먼저 채워 줄 기운 ' + fillTxt + '.';
+  return '<div class="ohang-pent" role="group" aria-label="오행 오각형">' +
+    '<div class="op-head"><b>오행 오각형</b><span>상생 순환 木 → 火 → 土 → 金 → 水</span></div>' +
+    '<svg viewBox="0 0 340 320" role="img" aria-label="' + esc(aria) + '">' + arrows + nodes + '</svg>' +
+    '<div class="ohang-pent-legend">' +
+      '<span><i class="lg-strong" aria-hidden="true"></i>과한 기운 · 가장 많음</span>' +
+      '<span><i class="lg-fill" aria-hidden="true"></i>먼저 채워 줄 기운 · 억부 기준</span>' +
+    '</div>' +
+  '</div>';
+}
+
+/* 두 기준 분리 요약: ① 글자가 적은 오행(겉글자 분포)과 ② 먼저 채워 줄 기운(억부 참고)을 따로 보여 준다. */
+function ohangDualHtml(fp, counts, pcts, minEls, minCount, zeroEls, totalChars, hasHour, eb){
+  function han(el){ return ELEMENTS[el].han; }
+  var minMain = minEls.map(han).join(' · ') +
+    ' <small>' + (minEls.length > 1 ? '각 ' : '') + minCount + '개</small>';
+  var fillMain = eb.fillEls.map(han).join('·') +
+    ' <small>' + eb.fillEls.map(function(e){ return relationOf(eb.dayEl, e); }).join('·') + '</small>';
+  var dayHan = STEM_HAN[fp.day.stem] + han(eb.dayEl);
+  var monthHan = BRANCH_HAN[fp.month.branch] + '월(' + han(eb.monthEl) + ')';
+  var fillWhy;
+  if (eb.band === '신약'){
+    fillWhy = '일간 ' + dayHan + '이 ' + monthHan + '에 태어나 나를 돕는 기운(비겁·인성)이 ' + eb.helpPct + '%, 덜어 내는 기운(식상·재성·관성)이 ' + eb.drainPct + '%로 기운이 모자란 편(신약)이에요. 글자가 적은 오행을 기계적으로 고르지 않고, 나를 생해 주는 ' + han(eb.yinEl) + '(인성)과 같은 기운 ' + han(eb.biEl) + '(비겁)부터 채워 주면 균형이 잡혀요.';
+  } else if (eb.band === '신강'){
+    fillWhy = '일간 ' + dayHan + '이 ' + monthHan + '에 태어나 나를 돕는 기운(비겁·인성)이 ' + eb.helpPct + '%로 힘이 넘치는 편(신강)이에요. 기운을 덜어 내는 ' + eb.fillEls.map(function(e){ return han(e) + '(' + relationOf(eb.dayEl, e) + ')'; }).join('·') + '부터 채워 주면 균형이 잡혀요.';
+  } else {
+    fillWhy = '일간 ' + dayHan + '이 ' + monthHan + '에 태어나 나를 돕는 기운 ' + eb.helpPct + '%와 덜어 내는 기운 ' + eb.drainPct + '%가 비슷해 신강·신약이 뚜렷하지 않은 고른 편(중화)이에요. 억부만으로 한 기운을 먼저 꼽지 않았고, 기운이 가장 가벼운 ' + han(eb.fillEls[0]) + '을 가볍게 곁들이면 좋아요.';
+  }
+  var colorRows = eb.fillEls.map(function(el){
+    var cg = OH_COLOR_GUIDE[el];
+    var sws = cg.sw.map(function(c){ return '<i style="background:' + c + '"></i>'; }).join('');
+    return '<div class="od-color">' +
+      '<span class="od-sw" aria-hidden="true">' + sws + '</span>' +
+      '<div><span class="od-cmain">' + han(el) + '</span><span class="od-cname">' + esc(cg.colors) + '</span>' +
+      '<small>' + esc(cg.items) + '</small></div></div>';
+  }).join('');
+  var countNote = '원국 겉글자 ' + totalChars + '개(' + (hasHour ? '시주 포함' : '시주 미포함') + ')를 그대로 센 분포예요. 글자가 적다고 해서 그 오행이 곧 먼저 채울 오행은 아니에요.';
+  return '<div class="ohang-dual">' +
+    '<div class="od-box od-count">' +
+      '<span class="od-tag">① 글자가 적은 오행</span>' +
+      '<b class="od-main">' + minMain + '</b>' +
+      '<p>' + esc(countNote) + '</p>' +
+    '</div>' +
+    '<div class="od-box od-fill" data-fill-els="' + eb.fillEls.join(',') + '" data-eokbu-band="' + eb.band + '">' +
+      '<span class="od-tag">② 먼저 채워 줄 기운<em>억부 참고 · ' + eb.band + '</em></span>' +
+      '<b class="od-main">' + fillMain + '</b>' +
+      '<p>' + esc(fillWhy) + '</p>' +
+      '<div class="od-colors">' + colorRows + '</div>' +
+    '</div>' +
+  '</div>';
+}
+
 function renderOhangHtml(chart, fp, counts){
   var hasHour = !!fp.hour;
   var totalChars = hasHour ? 8 : 6;
@@ -2715,15 +2919,21 @@ function renderOhangHtml(chart, fp, counts){
   var sumLine = '가장 많은 기운은 <b>' + elList(maxEls) + '</b>' +
     (zeroEls.length ? ', 비어 있는 기운은 <b>' + names(zeroEls) + ' 0개</b>예요.' : ', 가장 적은 기운은 <b>' + elList(minEls) + '</b>예요.');
   var lackEl = minEls[0];
+  var eb = ohangEokbu(fp);
+  var pentHtml = ohangPentHtml(counts, pcts, eb, maxEls);
+  var dualHtml = ohangDualHtml(fp, counts, pcts, minEls, minCount, zeroEls, totalChars, hasHour, eb);
   return '<article class="paper ohang-card" id="ohangGraph">' +
     '<div class="sec-head"><h3 class="sec-title">오행 분포 그래프</h3><span class="sec-sub">' + (hasHour ? '시주 포함 · 8글자 기준' : '시주 미포함 · 6글자 기준') + '</span></div>' +
+    pentHtml +
     '<div class="ohang-chart" role="img" aria-label="오행 분포: ' + esc(aria) + '">' + cols + '</div>' +
     '<p class="ohang-sum">' + sumLine + '</p>' +
+    dualHtml +
     '<div class="og-notes">' +
       '<div class="og-note"><b>두터운 기운 · ' + names(maxEls) + ' ' + maxCount + '개</b><p>' + esc(OH_OVER[maxEls[0]]) + '</p></div>' +
       '<div class="og-note"><b>' + (zeroEls.length ? '비어 있는 기운' : '적은 기운') + ' · ' + names(minEls) + ' ' + minCount + '개</b><p>' + esc(EL_NAMES[lackEl] + ' 기운이 ' + (counts[lackEl] === 0 ? '비어 있어요. ' : '가장 적어요. ') + OH_LACK_TAIL[lackEl]) + '</p></div>' +
     '</div>' +
     '<div class="honest-note"><b>전통 명리 참고용</b> — 오행 개수는 타고난 기운의 치우침을 보는 한 가지 지표예요. 개수만으로 길흉을 정하지 않고, 계절(월령)과 짜임새까지 함께 봐야 해요. ' + (hasHour ? '여덟 글자' : '여섯 글자(시주 미포함)') + '를 셌고, 간편 만세력 기준(절입일 ±1일)이라 생시가 달라지면 분포도 달라질 수 있어요.</div>' +
+    '<p class="ohang-ref-note">정통 명리 억부 기준 참고용 · 재미로 보세요</p>' +
   '</article>';
 }
 
